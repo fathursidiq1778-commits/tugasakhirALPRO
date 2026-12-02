@@ -43,7 +43,7 @@ Program ini terbagi menjadi **9 fungsi** berdasarkan tanggung jawabnya supaya ko
 * **Fungsi pembantu/tambahan** : Validasi format teks nama cemilan, inisialisasi data bawaan, dan perhitungan akumulasi gula (`namaValid`, `isiDataAwal`, `hitungtotal`) 
 * **Fungsi Fitur Menu Utama** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkand data`)
 
-### 3.2 Spesifikasi Field `Daftar Fungsi
+### 3.2 Spesifikasi Field `Daftar Fungsi`
 
 |Nama Atribut           | Tipe Data         | Parameter     |   Keterangan                                                                                             |
 | :---                  | :---              | :---          | :---                                                                                                     |

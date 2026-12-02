@@ -21,6 +21,8 @@ Pada program ini terdapat batasan secara realistis diantaranya;
 - Program tidak termasuk minuman kemasan, makanan berat maupun makanan curah. 
 - Program tidak dapat berhitung berdasarkan berat badan & usia
 - Program ini hanya dirancang sebagai alat bantu pencatatan, bukan sebagai saran medis. 
+- Program hanya dapat dijalankan melalui terminal, tidak melalui GUI/antarmuka
+- 
 
  ## 7. Rencana Data 
 ### Rencana Data Struct

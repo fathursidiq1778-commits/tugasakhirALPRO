@@ -19,6 +19,13 @@ void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
 float hitungTotal (struct Cemilan data[], int n );
 
+float hitungTotal (struct Cemilan data[], int n){
+float total;
+   for (int i = 0; i <  0; i++){
+      total+= data[i].totalGula;
+   }
+   return total;
+}
 //Fungsi Menu 1 Tambah Data//
 int tambahData (struct Cemilan data[], int n){
    if (n >= MAX){

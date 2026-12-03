@@ -71,5 +71,28 @@ void tampilData(struct Cemilan data[], int n);
 ## 4. Kode Non Final 
 
 ```C
+#include <stdio.h>
+
+#define MAX 25
+#define BATAS 50 
+
+struct Cemilan {
+    int kode; 
+    char nama[40];
+    int jenis;
+    float patokanSajian;
+    float gulaPerSajian;
+    float jumlahDimakan; 
+    float totalGula;
+}; 
+
+int isiDataAwal(struct Cemilan data[]);
+float hitungTotal(struct Cemilan data[], int n);
+int tambahData(struct Cemilan data[], int n);
+void urutkanData(struct Cemilan data[], int n);
+void cariData(struct Cemilan data[], int n);
+void tampilkanData(struct Cemilan data[], int n);
+
+
 
 

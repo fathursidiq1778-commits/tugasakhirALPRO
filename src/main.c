@@ -19,34 +19,35 @@ void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
 float hitungTotal (struct Cemilan data[], int );
 
-//Fungsi 1 Tambah Data//
+//Fungsi Menu 1 Tambah Data//
 int tambahData (struct Cemilan data[], int n){
    if (n >= MAX){
       printf("Kapasitas data penuh\n");
       return n;
    }
 
+   struct Cemilan baru;
+   int kodeBenar = 0;
 
-struct Cemilan baru;
-int kodeBenar = 0;
+   while (!kodeBenar){
+      printf("Masukkan kode cemilan (angka >0) :");
+      if (scanf("%d", &baru.kode) !=1 || baru.kode <= 0){
+      printf("Kode yang anda masukkan tidak valid!!! Masukkan kode lebih dari/sama dengan 0!");
+      
+      }else{
+         kodeBenar = 1;
 
-while (!kodeBenar){
-   printf("Masukkan kode cemilan (angka >0) :");
-   if (scanf("%d", &baru.kode) !=1 || baru.kode <= 0){
-   printf("Kode yang anda masukkan tidak valid!!! Masukkan kode lebih dari/sama dengan 0!");
-   
-   }else{
-      kodeBenar = 1;
-
-      for (int i = 0; i < n; i++){
-         if (data[i].kode == baru.kode){
-            printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :)\n");
-            break;
+         for (int i = 0; i < n; i++){
+            if (data[i].kode == baru.kode){
+               printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :)\n");
+               break;
+            }
          }
       }
    }
-}
-
+   do {
+      printf("Masukkan nama Cemilan (HANYA HURUF!!!) :");
+   }
 }
 
 

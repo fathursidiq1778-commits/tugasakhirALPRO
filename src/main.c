@@ -3,6 +3,18 @@
 #define MAX 25
 #define BATAS 50 
 
+struct Cemilan 
+{
+   int kode;
+   char nama[40];
+   int jenis;
+   float patokanSajian;
+   float gulaPersajian;
+   float jumlahDimakan; 
+   float totalGula;
+};
+
+
 int main()
 {
    int n = 0;

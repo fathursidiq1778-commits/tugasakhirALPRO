@@ -11,13 +11,13 @@ struct Cemilan
    float patokanSajian;
    float gulaPersajian;
    float jumlahDimakan; 
-   float totalGula;
+   float totalGula; //sebagai total gula yang diamakan sekali makan 
 };
 
 int tambahData(struct Cemilan data[], int n);
 void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
-float hitungTotal (struct Cemilan data[], int );
+float hitungTotal (struct Cemilan data[], int n );
 
 //Fungsi Menu 1 Tambah Data//
 int tambahData (struct Cemilan data[], int n){
@@ -32,7 +32,7 @@ int tambahData (struct Cemilan data[], int n){
    while (!kodeBenar){
       printf("Masukkan kode cemilan (angka >0) :");
       if (scanf("%d", &baru.kode) !=1 || baru.kode <= 0){
-      printf("Kode yang anda masukkan tidak valid!!! Masukkan kode lebih dari/sama dengan 0!");
+      printf("Kode yang anda masukkan tidak valid! Masukkan kode harus lebih dari 0! (Contoh 101)\n");
       
       }else{
          kodeBenar = 1;
@@ -45,13 +45,52 @@ int tambahData (struct Cemilan data[], int n){
          }
       }
    }
+   
+   printf("Masukkan nama Cemilan (HANYA HURUF!!!) :\n");
+   scanf("%39[^\n]", baru.nama);
+
    do {
-      printf("Masukkan nama Cemilan (HANYA HURUF!!!) :");
+      printf("Pilih jenis cemilan (1. Bungkus, 2. Keping) : ");
+      if (scanf("%d", &baru.jenis) !=1){
+         baru.jenis = 0;
+      } else if
+      (baru.jenis != 1 && baru.jenis != 2){
+         printf("Input yang anda masukkan tidak valid. Silahkan pilih angka 1 atau 2\n");
+      }
+   }while (baru.jenis != 1 && baru.jenis !=2);
+
+   if (baru.jenis == 1){
+      printf("Masukkan sajian/kemasan sesuai label makanan anda:");
+      scanf("%f", &baru.patokanSajian);
+      printf("Masukkan kadar gula (dalam gram): ");
+      scanf("%f", &baru.gulaPersajian);
+      printf("Masukkan banyaknya jumlah bungkus dimakan (jika 1/2 bungkus, tulis 0,5) : ");
+      scanf("%f", &baru.jumlahDimakan);
+      baru.totalGula = baru.patokanSajian * baru.gulaPersajian * baru.jumlahDimakan; 
+   }else {
+      printf("Masukkan keping/sajian sesuai label makanan anda:");
+      scanf("%f", &baru.patokanSajian); 
+      printf("Masukkan kadar gula (dalam gram): ");
+      scanf("%f", &baru.gulaPersajian);
+      printf("Masukkan banyaknya jumlah kepingan dimakan : ");
+      scanf("%f", &baru.jumlahDimakan);
+      baru.totalGula = (baru.gulaPersajian/baru.patokanSajian) * baru.jumlahDimakan;
    }
+
+   data[n] = baru;
+   n++;
+
+   float totalSekarang = hitungTotal(data, n); 
+   printf("Data makanan tersimpan! Gula item yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
+   
+   if (totalSekarang > BATAS) {
+      printf("Kondisi Gula: MELEBIHI BATAS harian (50.0 g)!\n");
+   } else {
+      printf("Kondisi Gula: AMAN (di bawah batas 50.0 g).\n");
+        }
 }
 
-
-int main(void)
+int main()
 {
    struct Cemilan data[MAX];
    int n = 0;
@@ -59,7 +98,6 @@ int main(void)
  
    while (pilih !=0)
    {
-
       printf("\n===== SELAMAT DATANG DI AGC | PENGHITUNG GULA CEMILAN=====\n");
       printf("1. Tambah cemilan\n");
       printf("2. Urutkan cemilan\n");

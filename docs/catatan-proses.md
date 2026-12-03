@@ -29,6 +29,9 @@
 - Memperbarui kode non final yang belum sempat di push. 
 
 ## Kendala Progress
- * Program dibuat hanya dapat menghitung kadar gula dalam cemilan secara general. Bentuk dari cemilan ringan tidak selalu berbentuk satu keutuhan, ada pula yang memiliki banyak kepingan di dalamnya, seperti wafer, egg roll dan kepingan biscuit oreo.
- * 
+ 1. Error pada saat membuat pilihan menu gerbang logika awal memilih menu `int main`. Inisialisasi hanya dilakukan dengan `int pilih`. Ketika diinput menggunakan angka negatif, output mengeluarkan tampilan berulang kali yang menyebabkan error. Upaya perbaikan dilakukan dengan inisialisasi `int pilih = -1`
+ 2. Error pada saat selesai membuat program pilihan menu 1 `Tambah Data`. Ketika membuat program menghitung total gula akhir dalam satu makanan, belum ada fungsi untuk menghitung total gula diluar main. Upaya perbaikan dilakukan dengan membuat inisialisasi fungsi hitung total terlebih dahulu menggunakan `float`. 
+ 3. Input nama cemilan tidak dapat diisi, program langsung lompat untuk memilih jenis cemilan.  
+ * Program hanya dapat menghitung kadar gula dalam cemilan secara general. Bentuk dari cemilan ringan tidak selalu berbentuk satu keutuhan, ada pula yang memiliki banyak kepingan di dalamnya, seperti wafer, egg roll dan kepingan biscuit oreo.
+ 
 

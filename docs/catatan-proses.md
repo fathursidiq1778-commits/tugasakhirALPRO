@@ -11,13 +11,17 @@
 - Membuat flowchart dan alur kerja program. 
 - Memahami alur flowchart. 
 - Mengerjakan rancangan program (menambahkan flowchart)
+- Menyelesaikan usulan masalah - batasan program 
 
 ## 3. Progress Ketiga (1 Desember) : 
 - Membuat rancangan struct 
 - Membuat rancangan data
-- Melakukan perbaikan flowchart & menunggah kembali ke vscode 
-- 
 
+## 4. Progress Keempat (2 Desemeber) : 
+- Memperbaiki flowchart/alur kerja
+- Mengerjakan rancangan program (menambahkan flowchart ulang)
+- Membuat draft kode non final 
+- 
 
 ## Kendala Progress
  * Program dibuat hanya dapat menghitung kadar gula dalam cemilan secara general. Bentuk dari cemilan ringan tidak selalu berbentuk satu keutuhan, ada pula yang memiliki banyak kepingan di dalamnya, seperti wafer, egg roll dan kepingan biscuit oreo.

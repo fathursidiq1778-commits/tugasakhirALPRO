@@ -53,8 +53,8 @@ int tambahData (struct Cemilan data[], int n){
       }
    }
    
-   printf("Masukkan nama Cemilan (HANYA HURUF!!!) :\n");
-   scanf("%39[^\n]", baru.nama);
+   printf("Masukkan nama Cemilan (Masukkan berupa huruf ya :))" );
+   scanf(" %39[^\n]", baru.nama);
 
    do {
       printf("Pilih jenis cemilan (1. Bungkus, 2. Keping) : ");

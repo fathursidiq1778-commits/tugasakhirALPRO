@@ -26,6 +26,7 @@
 - Membuat fungsi awal `int main` serta tampilan . 
 - Membuat deklarasi `struct`. 
 - Membuat fungsi pertama (tambahData)
+- Memperbarui kode non final yang belum sempat di push. 
 
 ## Kendala Progress
  * Program dibuat hanya dapat menghitung kadar gula dalam cemilan secara general. Bentuk dari cemilan ringan tidak selalu berbentuk satu keutuhan, ada pula yang memiliki banyak kepingan di dalamnya, seperti wafer, egg roll dan kepingan biscuit oreo.

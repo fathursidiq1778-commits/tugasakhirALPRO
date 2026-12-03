@@ -21,7 +21,9 @@
 - Memperbaiki flowchart/alur kerja
 - Mengerjakan rancangan program (menambahkan flowchart ulang)
 - Membuat draft kode non final 
-- 
+
+## 5. Progress Kelima (3 Desember) : 
+- Membuat fungsi awal `int main` serta tampilan . 
 
 ## Kendala Progress
  * Program dibuat hanya dapat menghitung kadar gula dalam cemilan secara general. Bentuk dari cemilan ringan tidak selalu berbentuk satu keutuhan, ada pula yang memiliki banyak kepingan di dalamnya, seperti wafer, egg roll dan kepingan biscuit oreo.

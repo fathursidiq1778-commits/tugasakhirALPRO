@@ -1,5 +1,8 @@
 #include <stdio.h>
 
+#define MAX 25
+#define BATAS 50 
+
 int main()
 {
    int n = 0;

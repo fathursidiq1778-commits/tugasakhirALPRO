@@ -17,16 +17,17 @@ struct Cemilan
 int tambahData(struct Cemilan data[], int n);
 void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
-float hitungTotal (struct Cemilan data[], int n );
+float hitungTotal (struct Cemilan data[], int n ); 
+void tampilData(struct Cemilan data[], int n);
 
 float hitungTotal (struct Cemilan data[], int n){
-float total;
-   for (int i = 0; i <  0; i++){
+float total = 0;
+   for (int i = 0; i <  n; i++){
       total+= data[i].totalGula;
    }
    return total;
 }
-//Fungsi Menu 1 Tambah Data//
+
 int tambahData (struct Cemilan data[], int n){
    if (n >= MAX){
       printf("Kapasitas data penuh\n");
@@ -61,7 +62,7 @@ int tambahData (struct Cemilan data[], int n){
       if (scanf("%d", &baru.jenis) !=1){
          baru.jenis = 0;
       } else if
-      (baru.jenis != 1 && baru.jenis != 2){
+         (baru.jenis != 1 && baru.jenis != 2){
          printf("Input yang anda masukkan tidak valid. Silahkan pilih angka 1 atau 2\n");
       }
    }while (baru.jenis != 1 && baru.jenis !=2);
@@ -89,12 +90,12 @@ int tambahData (struct Cemilan data[], int n){
 
    float totalSekarang = hitungTotal(data, n); 
    printf("Data makanan tersimpan! Gula item yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
-   
+
    if (totalSekarang > BATAS) {
       printf("Kondisi Gula: MELEBIHI BATAS harian (50.0 g)!\n");
    } else {
       printf("Kondisi Gula: AMAN (di bawah batas 50.0 g).\n");
-        }
+   }
 }
 
 int main()
@@ -128,5 +129,6 @@ int main()
          printf("Pilihan yang anda masukkan tidak valid! Masukkan angka (0-4)");
       }
    }
-
 }
+
+

@@ -98,6 +98,18 @@ int tambahData (struct Cemilan data[], int n){
    }
 }
 
+void urutkanData(struct Cemilan data[], int n){
+   for (int i = 0; i < n - 1; i++){
+      for (int j = 0; j < n - i - 1; j++){
+         if(data[j].totalGula < data[j+1].totalGula){
+            struct Cemilan temp = data[j];
+            data[j] = data[j+1];
+            data[j+1] = temp; 
+         }
+      }
+   }
+}
+
 int main()
 {
    struct Cemilan data[MAX];
@@ -118,6 +130,7 @@ int main()
         tambahData (data, n);
       }else if (pilih == 2){
          printf("Urutan cemilan yang anda konsumsi adalah :\n");
+         urutkanData(data, n);
       }else if (pilih == 3){
          printf("Cari kode cemilan anda :\n");
       }else if (pilih == 4){

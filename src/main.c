@@ -90,7 +90,7 @@ int tambahData (struct Cemilan data[], int n){
    n++;
 
    float totalSekarang = hitungTotal(data, n); 
-   printf("Data makanan tersimpan! Gula item yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
+   printf("Data makanan tersimpan! Gula cemilan yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
 
    if (totalSekarang > BATAS) {
       printf("Kondisi Gula: MELEBIHI BATAS harian (50.0 g)!\n");
@@ -122,12 +122,30 @@ void tampilData (struct Cemilan data[], int n){
    printf("Kode | Nama  | Jenis  | Jumlah | Gula\n");
    for (int i = 0; i < n; i++){
       if(data[i].jenis == 1){
-         printf("%d | %s | Bungkus | %f bks | &f | %f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+         printf("%-4d | %-22s | Bungkus | %-6.1f bks | &f | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }else{
-          printf("%d | %s | keping | %f bks | &f | %f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+          printf("%-4d | %-22s | keping | %-6.1f bks | &f | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }
    }
 }
+
+//FUNGSI MENU 3// 
+void cariData(struct Cemilan data[], int n){
+   if (n == 0){
+      printf("Belum ada cemilan yang tersimpan dalam AGC anda\n");
+      return;
+   }
+
+   int cari; 
+   int ketemu = 0;
+
+   printf("Masukkan kode unik cemilan yang ingin dicari");
+   if (scanf("%d", cari) !=1 || cari <=0){
+      printf("Kode yang anda masukkan tidak valid! Masukkan angka lebih dari 0");
+      return;
+   }
+
+   }
 
 int main()
 {

@@ -11,7 +11,7 @@ struct Cemilan
    float patokanSajian;
    float gulaPersajian;
    float jumlahDimakan; 
-   float totalGula; //sebagai total gula yang diamakan sekali makan 
+   float totalGula; //sebagai total gula akhir yang sekali makan 
 };
 
 int tambahData(struct Cemilan data[], int n);
@@ -27,7 +27,7 @@ float total = 0;
    }
    return total;
 }
-//FUNGSI MENU 1//
+//FUNGSI MENU 1 TAMBAH DATA CEMILAN//
 int tambahData (struct Cemilan data[], int n){
    if (n >= MAX){
       printf("Kapasitas data penuh\n");
@@ -47,7 +47,7 @@ int tambahData (struct Cemilan data[], int n){
 
          for (int i = 0; i < n; i++){
             if (data[i].kode == baru.kode){
-               printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :)\n");
+               printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :).\n");
                kodeBenar = 0;
                break;
             }
@@ -99,7 +99,7 @@ int tambahData (struct Cemilan data[], int n){
    }
    return n;
 }
-//FUNGSI MENU 2//
+//FUNGSI MENU 2 URUTKAN DATA//
 void urutkanData(struct Cemilan data[], int n){
    for (int i = 0; i < n - 1; i++){
       for (int j = 0; j < n - i - 1; j++){
@@ -135,7 +135,6 @@ void cariData(struct Cemilan data[], int n){
       printf("Belum ada cemilan yang tersimpan dalam AGC anda\n");
       return;
    }
-
    int cari; 
    int ketemu = 0;
 
@@ -145,7 +144,22 @@ void cariData(struct Cemilan data[], int n){
       return;
    }
 
+   for (int i = 0; i < n; i++){
+      if(data[i].kode == cari){
+         if (data[i].jenis == 1){
+            printf("Data cemilan anda ditemukan : [%d] %s, Jenis : Bungkus, Dimakan : %.1f bks, Gula : %.1f g\n",data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula); 
+         }else if(data[i].kode == 2) {
+            printf("Data cemilan anda ditemukan : [%d] %s, Jenis : Keping, Dimakan : %.1f, Gula : %.1f", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+         }else{
+            ketemu = 1;
+         }
+         break;
+      }
    }
+   if (ketemu == 0){
+      printf("Maaf, kode %d yang anda cari tidak ditemukan\n", cari);
+   }
+}
 
 int main()
 {

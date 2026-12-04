@@ -27,7 +27,7 @@ float total = 0;
    }
    return total;
 }
-
+//FUNGSI MENU 1//
 int tambahData (struct Cemilan data[], int n){
    if (n >= MAX){
       printf("Kapasitas data penuh\n");
@@ -48,6 +48,7 @@ int tambahData (struct Cemilan data[], int n){
          for (int i = 0; i < n; i++){
             if (data[i].kode == baru.kode){
                printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :)\n");
+               kodeBenar = 0;
                break;
             }
          }
@@ -96,8 +97,9 @@ int tambahData (struct Cemilan data[], int n){
    } else {
       printf("Kondisi Gula: AMAN (di bawah batas 50.0 g).\n");
    }
+   return n;
 }
-
+//FUNGSI MENU 2//
 void urutkanData(struct Cemilan data[], int n){
    for (int i = 0; i < n - 1; i++){
       for (int j = 0; j < n - i - 1; j++){
@@ -106,6 +108,23 @@ void urutkanData(struct Cemilan data[], int n){
             data[j] = data[j+1];
             data[j+1] = temp; 
          }
+      }
+   }
+   printf("Data diurutkan berdasarkan pemakaiain gula tertinggi-terendah:\n");
+   tampilData(data, n);
+}
+//FUNGSI UNTUK MENAMPILKAN DATA DI MENU 2 DAN 4//
+void tampilData (struct Cemilan data[], int n){
+   if (n == 0) {
+      printf("Belum ada data cemilan saat ini\n");
+      return;
+   }
+   printf("Kode | Nama  | Jenis  | Jumlah | Gula\n");
+   for (int i = 0; i < n; n++){
+      if(data[i].jenis == 1){
+         printf("%d | %s | Bungkus | %f bks | &f | %f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+      }else{
+          printf("%d | %s | keping | %f bks | &f | %f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }
    }
 }
@@ -127,7 +146,7 @@ int main()
       scanf ("%d", &pilih);
 
       if (pilih == 1){
-        tambahData (data, n);
+        n = tambahData (data, n);
       }else if (pilih == 2){
          printf("Urutan cemilan yang anda konsumsi adalah :\n");
          urutkanData(data, n);

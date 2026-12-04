@@ -120,7 +120,7 @@ void tampilData (struct Cemilan data[], int n){
       return;
    }
    printf("Kode | Nama  | Jenis  | Jumlah | Gula\n");
-   for (int i = 0; i < n; n++){
+   for (int i = 0; i < n; i++){
       if(data[i].jenis == 1){
          printf("%d | %s | Bungkus | %f bks | &f | %f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }else{

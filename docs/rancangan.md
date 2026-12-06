@@ -41,14 +41,13 @@ struct Cemilan {
 Program ini terbagi menjadi **9 fungsi** berdasarkan tanggung jawabnya supaya kode yang akan dijalankakn lebih terstruktur, mudah dibaca dan mudah dipahami. Pembagian fungsi dalam program bahasa c ini dikelompokkan menjadi 3 jenis : 
 * **Fungsi Utama:** Mengatur eksekusi menu utama, perulangan, serta memanggil fungsi fitur sesuai pilihan pengguna (`main`)
 * **Fungsi pembantu/tambahan** : Validasi format teks nama cemilan, inisialisasi data bawaan, dan perhitungan akumulasi gula (`namaValid`, `isiDataAwal`, `hitungtotal`) 
-* **Fungsi Fitur Menu Utama** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkand data`)
+* **Fungsi Fitur Menu Utama** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkan data`)
 
 ### 3.2 Spesifikasi Field `Daftar Fungsi`
 
 |Nama Atribut           | Tipe Data         | Parameter     |   Keterangan                                                                                             |
 | :---                  | :---              | :---          | :---                                                                                                     |
-`main`                  | `int`             |   -           | Inisialisasi array, menampilkan rekap gula, menu (`0-4`) dalam perulangan, mengarahkan alur yang dipilih |
-`namaValid()`           | `int`             | `char nama[]` | Validasi nama cemilan hanya berupa huruf (`A-Z`/`a-z`)                                                   | 
+`main`                  | `int`             |   -           | Inisialisasi array, menampilkan rekap gula, menu (`0-4`) dalam perulangan, mengarahkan alur yang dipilih |                                                  | 
 `isiDataAwal`           | `int`             |`struct Cemilan data []` | Mengisi array `struct cemilan` dengan 5 data cemilan awal sebagai contoh saat program berjalan | 
 `hitungTotal`           | `float`           | `struct Cemilan data[], int n` | Menjumlahkan seluruh nilai `totalGula` dari `n` cemilan dalam array untuk mendapat total gula | 
 `tambahData`            | `int`             | `struct Cemilan data[], int n` | Menambah data cemilan baru (`kode`), validasi nama, kalkulasi gula sesuai jenis (`Bungkus/keping`), penyimpanan array, pengecekan status aman `50`, mengembalikan jumlah data terbaru (`n+1`) | 
@@ -58,8 +57,6 @@ Program ini terbagi menjadi **9 fungsi** berdasarkan tanggung jawabnya supaya ko
 
 ### 3.3 Deklarasi dalam bahasa C
 ```C
-void bersihkanInput();
-int namaValid(char nama[]);
 int isiDataAwal(struct Cemilan data[]);
 float hitungTotal(struct Cemilan data[], int n);
 int tambahData(struct Cemilan data[], int n);
@@ -91,6 +88,7 @@ int tambahData(struct Cemilan data[], int n);
 void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
 void tampilkanData(struct Cemilan data[], int n);
+int isiDataAwal(struct Cemilan data[], int n);
 
 int main(void)
 {

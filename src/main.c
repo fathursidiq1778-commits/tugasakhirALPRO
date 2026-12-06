@@ -85,7 +85,6 @@ int tambahData (struct Cemilan data[], int n){
          }
       }
    }
-   
    do {
       printf("Pilih jenis cemilan (1. Bungkus, 2. Keping) : ");
       if (scanf("%d", &baru.jenis) !=1){
@@ -145,12 +144,12 @@ void tampilData (struct Cemilan data[], int n){
       printf("Belum ada data cemilan saat ini\n");
       return;
    }
-   printf("Kode | Nama  | Jenis  | Jumlah | Gula\n");
+   printf("Kode       | Nama   | Jenis   | Jumlah     | Gula\n");
    for (int i = 0; i < n; i++){
       if(data[i].jenis == 1){
-         printf("%-4d | %-22s | Bungkus | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+         printf("%-4d | %-22s  | Bungkus | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }else{
-          printf("%-4d | %-22s | keping | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+          printf("%-4d | %-22s | keping  | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }
    }
 }
@@ -165,7 +164,7 @@ void cariData(struct Cemilan data[], int n){
    int ketemu = 0;
 
    printf("Masukkan kode unik cemilan yang ingin dicari");
-   if (scanf("%d", cari) !=1 || cari <=0){
+   if (scanf("%d", &cari) !=1 || cari <=0){
       printf("Kode yang anda masukkan tidak valid! Masukkan angka lebih dari 0");
       return;
    }
@@ -208,7 +207,7 @@ void tampilkanData(struct Cemilan data[], int n){
 int main()
 {
    struct Cemilan data[MAX];
-   int n = 0;
+   int n = isiDataAwal(data , 0);
    int pilih = -1;
  
    while (pilih !=0)

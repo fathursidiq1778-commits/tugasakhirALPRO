@@ -38,10 +38,10 @@ struct Cemilan {
 ```
 ## 3. Daftar Fungsi 
 ### 3.1 Pembagian Peran Fungsi 
-Program ini terbagi menjadi **9 fungsi** berdasarkan tanggung jawabnya supaya kode yang akan dijalankakn lebih terstruktur, mudah dibaca dan mudah dipahami. Pembagian fungsi dalam program bahasa c ini dikelompokkan menjadi 3 jenis : 
+Program ini terbagi menjadi **7 fungsi** berdasarkan tanggung jawabnya supaya kode yang akan dijalankakn lebih terstruktur, mudah dibaca dan mudah dipahami. Pembagian fungsi dalam program bahasa c ini dikelompokkan menjadi 3 jenis : 
 * **Fungsi Utama:** Mengatur eksekusi menu utama, perulangan, serta memanggil fungsi fitur sesuai pilihan pengguna (`main`)
-* **Fungsi pembantu/tambahan** : Validasi format teks nama cemilan, inisialisasi data bawaan, dan perhitungan akumulasi gula (`namaValid`, `isiDataAwal`, `hitungtotal`) 
-* **Fungsi Fitur Menu Utama** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkan data`)
+* **Fungsi pembantu/tambahan** : inisialisasi data bawaan, perhitungan akumulasi gula, dan mencetak rincian daftar item untuk digunakan ulang oleh fungsi fitur(`isiDataAwal`, `hitungtotal`, `tampilData`) 
+* **Fungsi Fitur Pilihan Menu Utama** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkan data`)
 
 ### 3.2 Spesifikasi Field `Daftar Fungsi`
 
@@ -53,7 +53,8 @@ Program ini terbagi menjadi **9 fungsi** berdasarkan tanggung jawabnya supaya ko
 `tambahData`            | `int`             | `struct Cemilan data[], int n` | Menambah data cemilan baru (`kode`), validasi nama, kalkulasi gula sesuai jenis (`Bungkus/keping`), penyimpanan array, pengecekan status aman `50`, mengembalikan jumlah data terbaru (`n+1`) | 
 `urutkanData`           | `int `            | `struct Cemilan data[], int n` | Mengurutkan data cemilan (`array`) berdasarkan konsumsi gula tertinggi - terendah|
 `cariData`              | `void`            | `struct Cemilan data[], int n` | Memvalidasi kode unik, menelusuri array menggunakan `linear search`| 
-`tampilData`            | `void`            | `struct Cemilan data[], int n` | Menampilkan seluruh data cemilan yang disimpan dalam array beserta total gula |  
+`tampilData`            | `void`            | `struct Cemilan data[], int n` | Mencetak rincian setiap baris daftar cemilan secara berurutan  |
+`tampilkanData`         | `void`            | `struct Cemilan data[], int n` | Menyajikan laporan lengkap rekap konsumsi gula: memanggil tampilData untuk daftar rincian, menghitung akumulasi total gula
 
 ### 3.3 Deklarasi dalam bahasa C
 ```C
@@ -126,7 +127,3 @@ int main(void)
    }
 
 }
-
-
-
-

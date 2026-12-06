@@ -25,7 +25,7 @@ int isiDataAwal(struct Cemilan data[], int n)
 {
    struct Cemilan contoh[5] = {
       {10, "Cemilan X", 1, 3.5, 2.0, 1.0, 7.0},
-      {11, "Cemilan Y", 2, 3.0, 11.0, 4.0, 14,7},
+      {11, "Cemilan Y", 2, 3.0, 11.0, 4.0, 14.7},
       {12, "Cemilan Z", 1, 3.0, 1.0, 1.0, 3.0},
       {13, "Cemilan P", 2, 4.0, 8.0, 6.0, 12.0},
       {14, "Cemilan Q", 1, 2.0, 2.0, 0.5, 2.0},
@@ -52,15 +52,13 @@ int tambahData (struct Cemilan data[], int n){
 
    struct Cemilan baru;
    int kodeBenar = 0;
-
    while (!kodeBenar){
       printf("Masukkan kode cemilan (angka >0) :");
       if (scanf("%d", &baru.kode) !=1 || baru.kode <= 0){
       printf("Kode yang anda masukkan tidak valid! Masukkan kode harus lebih dari 0! (Contoh 101)\n");
-      
+
       }else{
          kodeBenar = 1;
-
          for (int i = 0; i < n; i++){
             if (data[i].kode == baru.kode){
                printf("Kode yang anda masukkan sudah ada! Mohon masukkan kode lain :).\n");
@@ -71,9 +69,23 @@ int tambahData (struct Cemilan data[], int n){
       }
    }
    
-   printf("Masukkan nama Cemilan (Masukkan berupa huruf ya :))" );
-   scanf(" %39[^\n]", baru.nama);
+   int namaBenar = 0; 
+   while (namaBenar == 0) {
+      printf("Masukkan nama Cemilan (Masukkan berupa huruf ya :))" );
+      scanf(" %39[^\n]", baru.nama);
 
+      namaBenar = 1; 
+      for (int i = 0; baru.nama[i] != '\0'; i++){
+         char huruf = baru.nama[i]; 
+         if ((huruf >= 'A'&& huruf <= 'Z') || (huruf >= 'a' && huruf <= 'z') || (huruf == ' ')){ 
+         }else{
+            printf("Nama cemilan tidak valid! Isi nama cemilan hanya berupa huruf & spasi\n");
+            namaBenar = 0;
+            break;
+         }
+      }
+   }
+   
    do {
       printf("Pilih jenis cemilan (1. Bungkus, 2. Keping) : ");
       if (scanf("%d", &baru.jenis) !=1){
@@ -104,7 +116,6 @@ int tambahData (struct Cemilan data[], int n){
 
    data[n] = baru;
    n++;
-
    float totalSekarang = hitungTotal(data, n); 
    printf("Data makanan tersimpan! Gula cemilan yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
    if (totalSekarang > BATAS) {

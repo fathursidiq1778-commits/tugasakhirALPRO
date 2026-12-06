@@ -43,7 +43,7 @@
       }
       return total;
    }
-   //FUNGSI MENU 1 TAMBAH DATA CEMILAN//
+   
    int tambahData (struct Cemilan data[], int n){
       if (n >= MAX){
          printf("Kapasitas data penuh\n");

@@ -128,7 +128,7 @@
       }
       return n;
    }
-   //FUNGSI MENU 2 URUTKAN DATA//
+   
    void urutkanData(struct Cemilan data[], int n){
       for (int i = 0; i < n - 1; i++){
          for (int j = 0; j < n - i - 1; j++){
@@ -142,7 +142,7 @@
       printf("Data diurutkan berdasarkan pemakaiain gula tertinggi-terendah:\n");
       tampilData(data, n);
    }
-   //FUNGSI UNTUK MENAMPILKAN DATA DI MENU 2 DAN 4//
+   
    void tampilData (struct Cemilan data[], int n){
       if (n == 0) {
          printf("Belum ada data cemilan saat ini\n");

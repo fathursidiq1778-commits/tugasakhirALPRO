@@ -19,6 +19,22 @@ void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
 float hitungTotal (struct Cemilan data[], int n ); 
 void tampilData(struct Cemilan data[], int n);
+int isiDataAwal(struct Cemilan data[], int n);
+
+int isiDataAwal(struct Cemilan data[], int n)
+{
+   struct Cemilan contoh[5] = {
+      {10, "Cemilan X", 1, 3.5, 2.0, 1.0, 7.0},
+      {11, "Cemilan Y", 2, 3.0, 11.0, 4.0, 14,7},
+      {12, "Cemilan Z", 1, 3.0, 1.0, 1.0, 3.0},
+      {13, "Cemilan P", 2, 4.0, 8.0, 6.0, 12.0},
+      {14, "Cemilan Q", 1, 2.0, 2.0, 0.5, 2.0},
+   };
+   for (int i = 0; i < 5; i++){
+      data[i] = contoh[i];
+   }
+   return 5;
+}
 
 float hitungTotal (struct Cemilan data[], int n){
 float total = 0;
@@ -91,7 +107,6 @@ int tambahData (struct Cemilan data[], int n){
 
    float totalSekarang = hitungTotal(data, n); 
    printf("Data makanan tersimpan! Gula cemilan yang masuk adalah : %.1f g | Total gula saat ini adalah : %.1f g\n", baru.totalGula, totalSekarang);
-
    if (totalSekarang > BATAS) {
       printf("Kondisi Gula: MELEBIHI BATAS harian (50.0 g)!\n");
    } else {
@@ -122,9 +137,9 @@ void tampilData (struct Cemilan data[], int n){
    printf("Kode | Nama  | Jenis  | Jumlah | Gula\n");
    for (int i = 0; i < n; i++){
       if(data[i].jenis == 1){
-         printf("%-4d | %-22s | Bungkus | %-6.1f bks | &f | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+         printf("%-4d | %-22s | Bungkus | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }else{
-          printf("%-4d | %-22s | keping | %-6.1f bks | &f | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
+          printf("%-4d | %-22s | keping | %-6.1f bks | %.1f g\n", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
       }
    }
 }
@@ -202,7 +217,7 @@ int main()
          urutkanData(data, n);
       }else if (pilih == 3){  
          printf("Cari kode cemilan anda :\n");
-         cariData;
+         cariData(data,n);
       }else if (pilih == 4){
          printf("Daftar & Rekap Gula Anda Adalah:\n");
          tampilData(data, n);

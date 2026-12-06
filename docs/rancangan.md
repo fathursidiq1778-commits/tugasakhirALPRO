@@ -63,6 +63,7 @@ int tambahData(struct Cemilan data[], int n);
 void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
 void tampilData(struct Cemilan data[], int n); 
+void tampilkanData(struct Cemilan data[], int n);
 ```
 
 ## 4. Kode Non Final 
@@ -87,8 +88,9 @@ float hitungTotal(struct Cemilan data[], int n);
 int tambahData(struct Cemilan data[], int n);
 void urutkanData(struct Cemilan data[], int n);
 void cariData(struct Cemilan data[], int n);
-void tampilkanData(struct Cemilan data[], int n);
+void tampilData(struct Cemilan data[], int n);
 int isiDataAwal(struct Cemilan data[], int n);
+void tampilkanData(struct Cemilan data[], int n);
 
 int main(void)
 {

@@ -21,6 +21,40 @@
    int isiDataAwal(struct Cemilan data[], int n);
    void tampilkanData(struct Cemilan data[], int n);
 
+   int main()
+   {
+      struct Cemilan data[MAX];
+      int n = isiDataAwal(data , 0);
+      int pilih = -1;
+   
+      while (pilih !=0)
+      {
+         printf("\n===== SELAMAT DATANG DI AGC | PENGHITUNG GULA CEMILAN=====\n");
+         printf("1. Tambah cemilan\n");
+         printf("2. Urutkan cemilan\n");
+         printf("3. Cari kode cemilan\n") ;
+         printf("4. Tampilkan Daftar & Rekap Gula\n");
+         printf("0. Keluar\n");
+         scanf ("%d", &pilih);
+
+         if (pilih == 1){
+         n = tambahData (data, n);
+         }else if (pilih == 2){
+            printf("Urutan cemilan yang anda konsumsi adalah :\n");
+            urutkanData(data, n);
+         }else if (pilih == 3){  
+            cariData(data,n);
+         }else if (pilih == 4){
+            printf("Daftar & Rekap Gula Anda Adalah:\n");
+            tampilkanData(data, n);
+         }else if(pilih == 0){
+            printf("Terima kasih telah menggunakan AGC :)");
+            return 0;
+         }else{
+            printf("Pilihan yang anda masukkan tidak valid! Masukkan angka (0-4)");
+         }
+      }
+   }
    int isiDataAwal(struct Cemilan data[], int n)
    {
       struct Cemilan contoh[5] = {
@@ -49,7 +83,6 @@
          printf("Kapasitas data penuh\n");
          return n;
       }
-
       struct Cemilan baru;
       int kodeBenar = 0;
       while (!kodeBenar){
@@ -139,7 +172,7 @@
             }
          }
       }
-      printf("Data diurutkan berdasarkan pemakaiain gula tertinggi-terendah:\n");
+      printf("Data diurutkan berdasarkan pemakaian gula tertinggi-terendah:\n");
       tampilData(data, n);
    }
    
@@ -156,7 +189,7 @@
          }
       }
    }
-
+ 
    void cariData(struct Cemilan data[], int n){
       if (n == 0){
          printf("Belum ada cemilan yang tersimpan dalam AGC anda\n");
@@ -174,7 +207,7 @@
          if(data[i].kode == cari){
             if (data[i].jenis == 1){
                printf("Data cemilan anda ditemukan : [%d] %s, Jenis : Bungkus, Dimakan : %.1f bks, Gula : %.1f g\n",data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula); 
-            }else if(data[i].kode == 2) {
+            }else if(data[i].jenis == 2) {
                printf("Data cemilan anda ditemukan : [%d] %s, Jenis : Keping, Dimakan : %.1f, Gula : %.1f", data[i].kode, data[i].nama, data[i].jumlahDimakan, data[i].totalGula);
             }
             ketemu = 1;
@@ -200,39 +233,3 @@
          printf("Kondisi gula anda saat ini dalam batas AMAN (di bawah 50g)\n");
       }
    }
-   int main()
-   {
-      struct Cemilan data[MAX];
-      int n = isiDataAwal(data , 0);
-      int pilih = -1;
-   
-      while (pilih !=0)
-      {
-         printf("\n===== SELAMAT DATANG DI AGC | PENGHITUNG GULA CEMILAN=====\n");
-         printf("1. Tambah cemilan\n");
-         printf("2. Urutkan cemilan\n");
-         printf("3. Cari kode cemilan\n") ;
-         printf("4. Tampilkan Daftar & Rekap Gula\n");
-         printf("0. Keluar\n");
-         scanf ("%d", &pilih);
-
-         if (pilih == 1){
-         n = tambahData (data, n);
-         }else if (pilih == 2){
-            printf("Urutan cemilan yang anda konsumsi adalah :\n");
-            urutkanData(data, n);
-         }else if (pilih == 3){  
-            cariData(data,n);
-         }else if (pilih == 4){
-            printf("Daftar & Rekap Gula Anda Adalah:\n");
-            tampilkanData(data, n);
-         }else if(pilih == 0){
-            printf("Terima kasih telah menggunakan AGC :)");
-            return 0;
-         }else{
-            printf("Pilihan yang anda masukkan tidak valid! Masukkan angka (0-4)");
-         }
-      }
-   }
-
-

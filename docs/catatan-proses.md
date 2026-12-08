@@ -241,5 +241,4 @@ void tampilkanData(struct Cemilan data[], int n){
          printf("Kondisi gula anda saat ini dalam batas AMAN (di bawah 50g)\n");
       }
    }
-
 ```

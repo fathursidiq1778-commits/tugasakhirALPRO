@@ -17,12 +17,12 @@ Program dibuat untuk membantu menghitung berapa gula yang masuk ke dalam tubuh d
 
  ## 6. Batasan : 
 Pada program ini terdapat batasan secara realistis diantaranya; 
-- Sistem program ini hanya dapat menghitung berapa banyaknya gula yang masuk ke dalam tubuh berdasarkan makanan yang memiliki informasi table gizi
-- Program tidak termasuk minuman kemasan, makanan berat maupun makanan curah. 
-- Program tidak dapat berhitung berdasarkan berat badan & usia
-- Program ini hanya dirancang sebagai alat bantu pencatatan, bukan sebagai saran medis. 
-- Program hanya dapat dijalankan melalui terminal, tidak melalui GUI/antarmuka
-- 
+1. Kapasitas penyimpanan data array hanya 25 item cemilan `(MAX 25)` dan penyimpanan bersifat sementara di memori (tidak menggunakan online database)
+2. Program tidak termasuk minuman kemasan, makanan berat maupun makanan curah. 
+3. Program tidak dapat berhitung berdasarkan berat badan & usia
+4. Program ini hanya dirancang sebagai alat bantu pencatatan, bukan sebagai saran medis. 
+5. Kode cemilan harus berupa bilangan bulat positif unik (`> 0`), nama cemilan maksimal **39 karakter** (hanya huruf dan spasi), dan jenis kemasan dibatasi pada 2 kategori: **1 (Bungkus)** dan **2 (Keping)**.
+6. Program hanya dapat dijalankan melalui terminal, tidak melalui GUI/antarmuka.
 
  ## 7. Rencana Data 
 ### Rencana Data Struct

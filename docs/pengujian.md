@@ -14,5 +14,6 @@ Pengujian program analisis gula cemilan ditujukan untuk melihat hasil pembuatan 
 8         | Menu 3 (data tidak ditemukan) | Memasukkan kode unik 999 | Program menampilkan output Data tidak ditemukan | BERHASIL 
 9         | Menu 4 Daftar & Rekap Gula | Memilih menu 4 | Menampilkan seluruh daftar cemilan yang dikonsumsi beserta total gula akumulatif dan status batas harian (50g) | BERHASIL  
 10        | Menu Utama Validasi Pilihan & Keluar | Memilih menu angka 9 / huruf z | Menolak pilihan tidak valid dengan pesan kesalahan, dan menutup program saat 0 dipilih | BERHASIL | 
+11        | Menu 4 (Apabila data kosong)    | Inisialisasi data awal  | Program menampilkan output "Data Kosong"  | BERHASIL 
 
 Berdasarkan hasil pengujian yang telah dilakukan pada program Analisis Gula Harian dengan mempertimbangkan beberapa aspek uji, program ini dapat dinyatakan berhasil secara keseluruhan program dan fungsi yang telah dibuat.

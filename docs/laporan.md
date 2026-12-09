@@ -12,15 +12,10 @@ Banyak mahasiswa UPI  sering mengonsumsi cemilan kemasan tanpa menyadari akumula
 ### 2.1 Solusi : 
 Dalam mengatasi permasalahan ini, solusi ditawarkan adalah membuat program AGC (Analisis Kadar Gula dalam Cemilan Ringan). Program AGC dalam bahasa C ini menggunakan konsep perhitungan berdasarkan informasi gula yang tertera pada bungkus cemilan kemasan. Cara kerja program ini, konsumen akan mengisi data informasi sajian, kadar gula berdasarkan tabel gizi pada label makanan, serta banyaknya jumlah makanan yang ia konsumsi pada hari tersebut.  
 
-### 2.2 Batasan Program :
-1. Kapasitas penyimpanan data array hanya 25 item cemilan `(MAX 25)` dan penyimpanan bersifat sementara di memori (tidak menggunakan online database)
-2. Program tidak termasuk minuman kemasan, makanan berat maupun makanan curah. 
-3. Program tidak dapat berhitung berdasarkan berat badan & usia
-4. Program ini hanya dirancang sebagai alat bantu pencatatan, bukan sebagai saran medis. 
-5. Batas aman konsumsi gula harian ditetapkan sebesar **50,0 gram** (`BATAS = 50`) sesuai pada ketetapan kementrian Kesehatan Indonesia.
-6. Kode cemilan harus berupa bilangan bulat positif unik (`> 0`), nama cemilan maksimal **39 karakter** (hanya huruf dan spasi), dan jenis kemasan dibatasi pada 2 kategori: **1 (Bungkus)** dan **2 (Keping)**.
-7. Program hanya dapat dijalankan melalui terminal, tidak melalui GUI/antarmuka
-8. Seluruh algoritma pengurutan dan pencarian diimplementasikan secara manual tanpa menggunakan fungsi pustaka siap pakai (`qsort`, `bsearch`, dll.).
+### 2.2 Batasan Ruang Lingkup :
+1. Perhitungan hanya mencakup makanan ringan/cemilan kemasan dengan kategori satuan **1 (Bungkus)** dan **2 (Keping)**, tidak mencakup minuman kemasan, makanan berat, maupun makanan curah tanpa label gizi.
+2. Acuan batas aman konsumsi gula harian ditetapkan sebesar **50,0 gram** (`BATAS = 50`) berdasarkan rekomendasi Kementerian Kesehatan Republik Indonesia.
+3. Program tidak menghitung kebutuhan kalori atau batas gula berdasarkan profil individu pengguna seperti berat badan, usia, maupun kondisi kesehatan khusus.
 
 ## 3. Rancangan Data dan Algoritma 
 ### 3.1 Rancangan Struktur Data 
@@ -47,11 +42,15 @@ Program ini terbagi menjadi **7 fungsi** di luar main berdasarkan tanggung jawab
 * **2. Fungsi pembantu/tambahan (prototipe)** : inisialisasi data bawaan, perhitungan akumulasi gula, dan mencetak rincian daftar item untuk digunakan ulang oleh fungsi fitur(`isiDataAwal`, `hitungtotal`, `tampilData`) 
 * **3. Fungsi Fitur Pilihan Menu Utama(prototipe)** : Menjalankan fitur sesuai pilihan menu `1` hingga `4` diantaranya penambahan data, pengurutan (*Bubble Short*), pencarian (*Linear Search*), dan penampilan rekap data (`tambahData`, `urutkanData`, `cariData`, `tampilkan data`).
 
-## 5. Penjelasan Pemilihan Algoritma Searching & Sorting 
+## 5. Penjelasan Pemilihan Algoritma Searching & Sorting & Batasan Teknis Program 
 ### 5.1 Pemilihan Algoritma Searching : 
 Program AGC dibuat menggunakan algoritma Searching **Linear Search** dengan mencari cemilan berdasarkan kode unik pada menu 3 lalu memeriksa element satu per satu dari satu indeks `0` hingga n-1. Linear Search dipilih karena data cemilan pada array tidak selalu dalam kondisi terurut berdasarkan kode (pengguna bisa menambah kode secara acak maupun mengurutkan array berdasarkan kadar gula di Menu 2), sehingga Linear Search tetap akurat tanpa mengharuskan pengurutan kode terlebih dahulu.
 ### 5.2 Pemilihan Algoritma Sorting : 
 Digunakan untuk mengurutkan cemilan dari kadar gula tertinggi ke terendah (`data[j].totalGula < data[j + 1].totalGula`). Bubble Sort dipilih karena implementasinya sederhana, mudah ditelusuri dan sangat efisien untuk skala data tugas ini (maksimal 50 elemen) tanpa membutuhkan alokasi memori tambahan.
+### 5.3 Batasan Program Analisis Gula Cemilan
+1. Array hanya menampung maksimal 25 item cemilan dan seluruh data sementara disimpan di memori RAM, sehingga data akan terhapus apabila program tertutup (data program belum terhubung ke file eksternal/basis data).
+2. Kode Cemilan dibatasi pada bilangan bulat positif unik (>0), nama produk maksimal 39 karakter tanpa angka dan simbol, dan pilihan jenis kemasan hanya menerima angka 1 atau 2. 
+3. Program hanya berjalan pada lingkungan konsol terminal (Command Line Interface) tanpa antarmuka grafis (GUI), dan algoritma searching & sorting dilakukan secara manual tanpa pustaka instan seperti `qsort` atau `bsearch`
 
 ## 6. Kesimpulan & Saran
 ### Kesimpulan : 

@@ -34,7 +34,7 @@ AI menjelaskan bahwa huruf yang gagal dibaca oleh `scanf("%d")` masih tertinggal
 3. Bagian yang ditolak : Tidak adanya bagian yang ditolak karena pembagian fungsi ini merupakan salah satu jalan supaya kode dapat berjalan dengan efektif. 
 4. Cara memeriksa hailnya : Mengompilasi ulang dan menjalankan menu 2 dan 4 secara langsung untuk memastikan menu 2 menampilkan urutan data dan menu 4 menampilkan data rekap gula cemilan. 
 
-## SUMBER KODE LAIN YANG DIGUNAKAN 
+## SUMBER REFRENSI KODE LAIN YANG DIGUNAKAN 
 1. **Tutorial Input dan Output Bahasa C – Petani Kode**
 * **Tautan:** [Belajar Pemrograman C #05: Fungsi Input dan Output pada C - Petani Kode](https://www.petanikode.com/c-input-output/)
 * **Digunakan untuk:** Referensi penggunaan fungsi dasar `printf()` untuk menampilkan keluaran ke konsol dan `scanf()` beserta *format specifier* (`%d`, `%f`, `%s`) untuk membaca masukan pengguna.

@@ -6,7 +6,7 @@
 ## 2. Rancangan Struct 
 ### 2.1 Dasar Perancangan Atribut 
 Struktur data `struct Cemilan` digunakan untuk membungkus seluruh informasi ke dalam satu tipe data yang disimpan pada Array. Rancangan struktur data disusun dengan `struct Cemilan` (dengan kapasitas Array 'MAX = 25). Data yang dibungkus dalam `struct Cemilan` terbagi menjadi 2 kelompok  : 
-* Data masukkan `(input)` : Data ini berisikan fungsi yang akan diisi oleh pengguna berdasarkan identitas produk(`Nama`), label informasi nilai gizi(`gulaPerSajian`, `patokanSajian`), kode unik cemilan(`kode`) serta banyaknya jumlah cemilan yang dikonsumsi kepada pengguna (`jumlahDimakan`)
+* Data masukan `(input)` : Data ini berisikan struct yang akan diisi oleh pengguna berdasarkan identitas produk(`nama`), label informasi nilai gizi(`gulaPerSajian`, `patokanSajian`), jenis cemilan bungkus/keping (`jenis`), kode unik cemilan(`kode`) serta banyaknya jumlah cemilan yang dikonsumsi kepada pengguna (`jumlahDimakan`)
 * Data Hasil (output) : Berisi perhitungan otomatis berdasarkan jenis kemasan (`totalGula`), kemudian digunakan untuk analisis batas harian (`50 g`) serta pengurutan data. 
 
 ### 2.2 Spesifikasi Field `Struct Cemilan`

@@ -16,6 +16,7 @@ Dalam mengatasi permasalahan ini, solusi ditawarkan adalah membuat program AGC (
 1. Perhitungan hanya mencakup makanan ringan/cemilan kemasan dengan kategori satuan **1 (Bungkus)** dan **2 (Keping)**, tidak mencakup minuman kemasan, makanan berat, maupun makanan curah tanpa label gizi.
 2. Acuan batas aman konsumsi gula harian ditetapkan sebesar **50,0 gram** (`BATAS = 50`) berdasarkan rekomendasi Kementerian Kesehatan Republik Indonesia.
 3. Program tidak menghitung kebutuhan kalori atau batas gula berdasarkan profil individu pengguna seperti berat badan, usia, maupun kondisi kesehatan khusus.
+4. Program dirancang hanya sebagai alat bantu pencatatan mandiri, bukan sebagai pengganti saran ataupun medis. 
 
 ## 3. Rancangan Data dan Algoritma 
 ### 3.1 Rancangan Struktur Data 

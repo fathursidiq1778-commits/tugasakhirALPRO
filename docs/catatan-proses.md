@@ -33,18 +33,22 @@
 1. Menu utama berulang tanpa berhenti dan tidak dapat masuk pada menu variabel pilih pada `int main`, awalnya belum diberi nilai awal `int pilih` sehingga berisi nilai acak dari memori. 
 2. Data hanya bisa ditambahkan satu kali pada menu 1. Setelah memasukkan data pada menu 1, program tidak dapat menambahkan data untuk mengisi ke tahap selanjutnya dan program langsung menampilkan pesan kapasitas data penuh.
 3. Program fungsi menu 1 tidak muncul setelah di run. Hanya printf saja. 
+4. Program tidak dapat berjalan (output crash) ketika mulai di run.
 
 ## Dugaan Penyebab : 
 1. Nilai variabel n (jumlah data saat ini) bertambah di dalam fungsi `tambahData`, namun tidak dikembalikan ke dalam fungsi main/lupa memperbarui nilai n = tambahData (data, n). 
 2. Fungsi tambahData yang telah dibuat pada diluar fungsi `main()` belum dipanggil pada kondisi pilihan 1 menu `main()`
+3. Pada rancangan kode non-final (sebelum fungsi `isiDataAwal()` dibuat), jumlah data di dalam `main()` bergantung sepenuhnya pada variabel lokal `int n`. Karena dideklarasikan tanpa inisialisasi awal.
 
 ## Perubahan yang Dibuat : 
 1. Menginisialisasi variabel `int main = -1` pada fungsi `main()`, mengubah tipe `int tambahData` dengan return n serta memisahkan fungsi float hitungTotal supaya fungsi bisa dipanggil ulang.
 2. Memanggil fungsi tambahData pada pilihan menu 1 di fungsi `main()`
+3. Mengubah deklarasi variabel penghitung jumlah data di dalam fungsi `main()` menjadi `int n = 0;` agar penghitungan kapasitas array memiliki titik awal yang pasti dari indeks ke-0 sebelum fungsi `tambahData()` maupun `isiDataAwal()` dijalankan
 
 ## Cuplikan Sebelum & Sesudah : 
 ### CUPLIKAN PROGRAM SEBELUM : 
 ```C
+int n;
 int pilih; 
  if (pilih == 1){
     printf("Silahkan isi menu 1 : )" 
@@ -55,6 +59,7 @@ void tambahData(struct Cemilan data[], int n){
 ```
 ### CUPLIKAN PROGRAM SESDUAH : 
 ```C 
+int n = 0;
 int pilih = -1; 
  if (pilih == 1){
          n = tambahData (data, n);

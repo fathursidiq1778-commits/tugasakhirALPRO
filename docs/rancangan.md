@@ -97,7 +97,7 @@ int main()
 {
    struct Cemilan data[MAX];
    int n = 0;
-   int pilih;
+   int pilih = -1;
  
    while (pilih !=0)
    {

@@ -93,11 +93,11 @@ void tampilData(struct Cemilan data[], int n);
 int isiDataAwal(struct Cemilan data[], int n);
 void tampilkanData(struct Cemilan data[], int n);
 
-int main(void)
+int main()
 {
    struct Cemilan data[MAX];
    int n = 0;
-   int pilih = -1;
+   int pilih;
  
    while (pilih !=0)
    {
@@ -108,7 +108,7 @@ int main(void)
       printf("3. Cari kode cemilan\n") ;
       printf("4. Tampilkan Daftar & Rekap Gula\n");
       printf("0. Keluar\n");
-      scanf ("%d", &pilih);
+      scanf("%d", &pilih);
 
       if (pilih == 1){
         printf("Tambahkan cemilan anda :");
@@ -127,12 +127,15 @@ int main(void)
    }
 }
 ```
+**Kendala & Upaya Perbaikan Kode Non Final**
+* **Kendala** : Pada saat membuat kode non final, program selesai dibuat dan siap dijalankan. Namun, ketika program dijalankan, program gagal menampilkan output dengan benar (atau langsung crash) saat variabel penghitung jumlah data hanya dideklarasikan sebagai int n; tanpa nilai awal
+* **Upaya Perbaikan** : Upaya yang dilakukan pada program nonfinal adalah mengubah deklarasi variabel penghitung menjadi `int n = 0;` di dalam fungsi `main()` agar program memiliki titik mulai yang pasti dari indeks ke-0 sebelum fungsi isiDataAwal maupun tambahData dijalankan.
 
 **Kode Fungsi Modular**
 
 1. Fungsi Tambah Data
 ```C
-nt tambahData (struct Cemilan data[], int n){
+int tambahData (struct Cemilan data[], int n){
       if (n >= MAX){
          printf("Kapasitas data penuh\n");
          return n;
